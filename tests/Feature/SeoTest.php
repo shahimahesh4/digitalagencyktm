@@ -42,4 +42,13 @@ class SeoTest extends TestCase
     {
         $this->get(route('robots'))->assertOk()->assertSee('Disallow: /stnapanel')->assertSee('Disallow: /dashboard')->assertSee('Sitemap: '.route('sitemap'));
     }
+
+    public function test_account_pages_are_excluded_from_search_indexing(): void
+    {
+        $this->get(route('login'))->assertOk()
+            ->assertSee('name="robots" content="noindex, nofollow"', false);
+
+        $this->get(route('home'))->assertOk()
+            ->assertSee('name="robots" content="index, follow, max-image-preview:large"', false);
+    }
 }

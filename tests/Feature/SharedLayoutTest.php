@@ -56,7 +56,6 @@ class SharedLayoutTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('All Services')
             ->assertSee('Visible dropdown service')
             ->assertDontSee('Hidden dropdown service');
     }}

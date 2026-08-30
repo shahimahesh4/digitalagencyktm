@@ -1,4 +1,4 @@
-<x-layouts.app title="Digital Agency" description="Digital Agency Ktm builds practical websites, digital marketing campaigns, SEO strategies, hosting solutions, and maintainable online experiences.">
+<x-layouts.app title="Digital Marketing Agency Nepal" description="Digital Agency KTM helps businesses grow online through creative marketing, smart technology and result-driven digital solutions.">
 @php $heroUrl=fn(?string $value,string $fallback):string=>str_starts_with($value?:'','http')?$value:url($value?:$fallback); @endphp
 <section class="hero-slider" data-hero-slider aria-roledescription="carousel" aria-label="Featured services">
     <div class="hero-slider__track">
@@ -8,7 +8,6 @@
                 <div class="hero-slide__overlay" aria-hidden="true"></div>
                 <div class="hero-slide__content">
                     <div class="hero-slide__content-inner">
-                        <p class="hero-slide__eyebrow"><span aria-hidden="true">✦</span> Strategy · Creativity · Growth</p>
                         @if($loop->first)<h1>{{ $slide['title'] }}</h1>@else<h2>{{ $slide['title'] }}</h2>@endif
                         @if($slide['description'])<p class="hero-slide__description">{{ $slide['description'] }}</p>@endif
                         <div class="hero-slide__actions">
@@ -16,7 +15,6 @@
                             <a wire:navigate href="{{ route('services.index') }}" class="hero-slide__secondary">Explore services <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
-                    <div class="hero-slide__signal" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19V2"/></svg></span><p><strong>Built for growth</strong><small>Strategy · Design · Technology</small></p></div>
                 </div>
             </article>
         @endforeach
@@ -26,9 +24,7 @@
     <div class="hero-slider__dots" aria-label="Choose banner">
         @foreach($heroSlides as $slide)<button type="button" data-hero-dot="{{ $loop->index }}" class="{{ $loop->first ? 'is-active' : '' }}" aria-label="Show banner {{ $loop->iteration }}" aria-current="{{ $loop->first ? 'true' : 'false' }}"></button>@endforeach
     </div>
-    <div class="hero-slider__status" aria-hidden="true"><b data-hero-current>01</b><span class="hero-slider__progress"><i></i></span><b>{{ str_pad((string) $heroSlides->count(), 2, '0', STR_PAD_LEFT) }}</b></div>
 </section>
-@if($services->isNotEmpty())<section class="service-showcase"><div class="service-showcase__dots service-showcase__dots--left"></div><div class="service-showcase__ring"></div><div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="mx-auto max-w-3xl text-center"><x-ui.badge>What we do</x-ui.badge><h2 class="mt-5 text-balance text-3xl font-bold text-ink-950 sm:text-4xl lg:text-5xl">Services designed to move ideas forward.</h2><p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-600">Focused digital capability, thoughtful execution, and practical support at every stage.</p></div><div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">@foreach($services as $service)<article class="service-card group" style="--service-delay:{{$loop->index*90}}ms"><x-service-icon :title="$service->title"/><h3 class="service-card__title"><a wire:navigate href="{{route('services.show',$service)}}" class="after:absolute after:inset-0">{{$service->title}}</a></h3><p class="service-card__copy">{{$service->summary}}</p><span class="service-card__link">Learn more →</span></article>@endforeach</div></div></section>@endif
 <section class="choose-section">
     <div class="choose-container">
         <header class="choose-heading">

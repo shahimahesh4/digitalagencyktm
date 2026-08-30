@@ -54,6 +54,7 @@ class LeadSubmitted extends Notification
 
         return (new MailMessage)
             ->subject($this->type.' from '.$this->name)
+            ->replyTo($this->email, $this->name)
             ->view('emails.lead-submitted', [
                 'type' => $this->type,
                 'name' => $this->name,

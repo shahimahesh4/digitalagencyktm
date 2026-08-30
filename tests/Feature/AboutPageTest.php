@@ -15,7 +15,9 @@ class AboutPageTest extends TestCase
     {
         $this->get(route('about'))
             ->assertOk()
-            ->assertSee('Digital capability with a practical point of view.')
+            ->assertSee('About Digital Agency KTM')
+            ->assertSee('Digital Agency KTM is a results-driven digital marketing agency in Kathmandu, Nepal, offering website development, SEO, social media marketing, branding and online advertising.')
+            ->assertSee('Our team combines creativity, industry knowledge and data-driven strategies')
             ->assertSee('Make digital work more useful.')
             ->assertSee('Capability that grows with you.')
             ->assertDontSee('The people behind the work.');

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\ContactMessage;
 use App\Models\QuoteRequest;
+use App\Notifications\LeadAcknowledgement;
 use App\Notifications\LeadSubmitted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
@@ -17,7 +18,7 @@ class ContactAndQuoteTest extends TestCase
     {
         Notification::fake();
 
-        $this->get(route('contact.create'))->assertOk()->assertSee('Send message')->assertSee('hello@colorsnepal.com')->assertSee('+977 9800000000')->assertSee('Kathmandu, Nepal');
+        $this->get(route('contact.create'))->assertOk()->assertSee('Send message')->assertSee('info@digitalagencyktm.com')->assertSee('+977 9800000000')->assertSee('Kathmandu, Nepal');
 
         $response = $this->post(route('contact.store'), [
             'name' => 'Asha Sharma',
@@ -39,6 +40,10 @@ class ContactAndQuoteTest extends TestCase
             return $mail->view === 'emails.lead-submitted'
                 && $mail->viewData['name'] === 'Asha Sharma'
                 && $mail->viewData['contactEmail'] !== null;
+        });
+        Notification::assertSentOnDemand(LeadAcknowledgement::class, function (LeadAcknowledgement $notification, array $channels, object $notifiable): bool {
+            return $notifiable->routeNotificationFor('mail') === 'asha@example.com'
+                && $notification->submissionType === 'message';
         });
     }
 
@@ -79,6 +84,10 @@ class ContactAndQuoteTest extends TestCase
         $this->assertSame(10000000, $quote->budget_max);
         $this->assertSame('new', $quote->status);
         Notification::assertSentOnDemand(LeadSubmitted::class);
+        Notification::assertSentOnDemand(LeadAcknowledgement::class, function (LeadAcknowledgement $notification, array $channels, object $notifiable): bool {
+            return $notifiable->routeNotificationFor('mail') === 'bikash@example.com'
+                && $notification->submissionType === 'quote request';
+        });
     }
 
     public function test_quote_submission_rejects_unapproved_services(): void

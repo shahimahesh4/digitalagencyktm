@@ -21,8 +21,8 @@ class HomeController extends Controller
             'description' => $banner?->description ?: 'We bring websites, marketing, SEO, hosting, and ongoing support into one clear, maintainable digital partnership.',
             'primary_label' => $banner?->button_text,
             'primary_url' => $banner?->button_url,
-            'image' => $banner?->image && Storage::disk('public')->exists($banner->image) ? $banner->image : Banner::DEFAULT_IMAGE,
-            'image_alt' => $banner?->title ?: 'Digital Agency Ktm digital services',
+            'image' => $banner?->image && Storage::disk('public')->exists($banner->image) ? $banner->image : 'banners/library/slider-digital-growth-v2.png',
+            'image_alt' => $banner?->title ?: 'Digital growth strategy and analytics workspace',
         ];
 
         return view('home', [
@@ -34,7 +34,7 @@ class HomeController extends Controller
                     'description' => 'We combine thoughtful design and dependable technology to create experiences that connect with people.',
                     'primary_label' => 'Discover our work',
                     'primary_url' => '/services',
-                    'image' => 'banners/library/web-design.png',
+                    'image' => 'banners/library/slider-web-design-v2.png',
                     'image_alt' => 'Website design and digital experience services',
                 ],
                 [
@@ -42,7 +42,7 @@ class HomeController extends Controller
                     'description' => 'From search visibility to focused campaigns, we help your business attract attention and convert it into growth.',
                     'primary_label' => 'Grow with us',
                     'primary_url' => '/request-quote',
-                    'image' => 'banners/library/digital-marketing.png',
+                    'image' => 'banners/library/slider-marketing-v2.png',
                     'image_alt' => 'Digital marketing and business growth services',
                 ],
                 [
@@ -50,7 +50,7 @@ class HomeController extends Controller
                     'description' => 'Fast, maintainable websites and digital platforms built to support your team today and scale tomorrow.',
                     'primary_label' => 'Let’s work together',
                     'primary_url' => '/contact',
-                    'image' => 'banners/library/agency-collaboration.png',
+                    'image' => 'banners/library/slider-collaboration-v2.png',
                     'image_alt' => 'Creative and technical team collaborating',
                 ],
             ]),

@@ -1,8 +1,8 @@
 <x-layouts.app title="Contact" description="Contact Digital Agency Ktm about websites, SEO, marketing, hosting, maintenance, and other digital services.">
     @php
         $contactEmail = $siteSettings->get('contact_email') ?: 'info@digitalagencyktm.com';
-        $contactPhone = $siteSettings->get('contact_phone') ?: '+1.2013775952';
-        $contactAddress = $siteSettings->get('contact_address') ?: '3702 Valley View Ln, Irving, Texas, 75062, US';
+        $contactPhone = $siteSettings->get('contact_phone') ?: '+977 9800000000';
+        $contactAddress = $siteSettings->get('contact_address') ?: 'Kathmandu, Nepal';
     @endphp
     <x-page-banner title="Tell us what you need help with." breadcrumb="Contact" eyebrow="Start a conversation" description="Share a question or challenge. We will review it and respond with a practical next step." />
 
@@ -25,7 +25,6 @@
             </aside>
 
             <div>
-                @if (session('success'))<div class="mb-6"><x-ui.alert title="Message sent" variant="success">{{ session('success') }}</x-ui.alert></div>@endif
                 <form method="POST" action="{{ route('contact.store') }}" class="grid gap-6 brand-panel rounded-feature border border-brand-100 bg-white p-6 shadow-card sm:grid-cols-2 sm:p-8">
                     @csrf
                     <div class="hidden" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>

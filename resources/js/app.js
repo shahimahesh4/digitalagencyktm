@@ -1,4 +1,27 @@
 import './bootstrap';
+import Swal from 'sweetalert2';
+import 'sweetalert2/dist/sweetalert2.min.css';
+
+function initializeFlashAlert() {
+    const payload = document.querySelector('[data-flash-alert]');
+    if (!payload) return;
+
+    try {
+        const alert = JSON.parse(payload.textContent);
+        Swal.fire({
+            icon: alert.icon ?? 'success',
+            title: alert.title ?? 'Success',
+            text: alert.message,
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#0568ea',
+            background: '#ffffff',
+            color: '#0f1137',
+            customClass: { popup: 'rounded-2xl' },
+        });
+    } finally {
+        payload.remove();
+    }
+}
 
 function initializeHeroSliders() {
     document.querySelectorAll('[data-hero-slider]:not([data-initialized])').forEach((slider) => {
@@ -93,6 +116,51 @@ function initializeAgencySidebar() {
     root.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && root.classList.contains('is-open')) close();
+    });
+}
+
+function initializeMobileMenu() {
+    document.querySelectorAll('.mobile-menu:not([data-initialized])').forEach((menu) => {
+        menu.dataset.initialized = 'true';
+        const toggle = menu.querySelector('.mobile-menu__toggle');
+        const panel = menu.querySelector('.mobile-menu__panel');
+        const closeControls = menu.querySelectorAll('[data-mobile-menu-close]');
+        let closeTimer;
+        let previousFocus = null;
+
+        const open = () => {
+            window.clearTimeout(closeTimer);
+            previousFocus = document.activeElement;
+            menu.open = true;
+            document.body.classList.add('mobile-menu-open');
+            requestAnimationFrame(() => {
+                menu.classList.add('is-open');
+                toggle?.setAttribute('aria-expanded', 'true');
+                window.setTimeout(() => panel?.querySelector('button, a, summary')?.focus(), 360);
+            });
+        };
+
+        const close = ({ restoreFocus = true } = {}) => {
+            if (!menu.open) return;
+            menu.classList.remove('is-open');
+            toggle?.setAttribute('aria-expanded', 'false');
+            document.body.classList.remove('mobile-menu-open');
+            closeTimer = window.setTimeout(() => {
+                menu.open = false;
+                if (restoreFocus) previousFocus?.focus();
+            }, 380);
+        };
+
+        toggle?.setAttribute('aria-expanded', 'false');
+        toggle?.addEventListener('click', (event) => {
+            event.preventDefault();
+            menu.open ? close() : open();
+        });
+        closeControls.forEach((control) => control.addEventListener('click', () => close()));
+        menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => close({ restoreFocus: false })));
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && menu.open) close();
+        });
     });
 }
 
@@ -206,10 +274,14 @@ function initializeTestimonialCarousels() {
 }
 
 document.addEventListener('DOMContentLoaded', initializeHeroSliders);
+document.addEventListener('DOMContentLoaded', initializeFlashAlert);
 document.addEventListener('DOMContentLoaded', initializeAgencySidebar);
+document.addEventListener('DOMContentLoaded', initializeMobileMenu);
 document.addEventListener('DOMContentLoaded', initializeTestimonialCarousels);
 document.addEventListener('livewire:navigated', () => {
+    initializeFlashAlert();
     initializeHeroSliders();
     initializeAgencySidebar();
+    initializeMobileMenu();
     initializeTestimonialCarousels();
 });

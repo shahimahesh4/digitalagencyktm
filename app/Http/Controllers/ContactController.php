@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreContactMessageRequest;
 use App\Models\ContactMessage;
+use App\Notifications\LeadAcknowledgement;
 use App\Notifications\LeadSubmitted;
 use App\Services\AdminNotifier;
 use Illuminate\Http\RedirectResponse;
@@ -27,11 +28,21 @@ class ContactController extends Controller
             'user_agent' => Str::limit((string) $request->userAgent(), 1000, ''),
         ]);
 
-        Notification::route('mail', config('mail.to.address'))->notify(
-            LeadSubmitted::forContact($message)
-        );
         app(AdminNotifier::class)->send('New contact message', $message->name.' sent a website enquiry.', url('/stnapanel/contact-messages/'.$message->getKey().'/edit'));
 
-        return to_route('contact.create')->with('success', 'Thank you. Your message has been received.');
+        try {
+            Notification::route('mail', config('mail.to.address'))->notify(
+                LeadSubmitted::forContact($message)
+            );
+            Notification::route('mail', $message->email)->notify(
+                LeadAcknowledgement::forContact($message)
+            );
+        } catch (\Throwable $exception) {
+            report($exception);
+
+            return to_route('contact.create')->with('error', 'Your message was saved, but the confirmation email could not be delivered. Please contact us directly if your request is urgent.');
+        }
+
+        return to_route('contact.create')->with('success', 'Your message was sent successfully. A confirmation email has been sent to you.');
     }
 }

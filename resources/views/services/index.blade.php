@@ -2,14 +2,14 @@
     title="Services"
     description="Explore Digital Agency Ktm services for website design and development, digital marketing, SEO, social media, hosting, domains, and maintenance."
 >
-    <x-page-banner title="Useful digital capability, without unnecessary complexity." breadcrumb="Services" eyebrow="Services" description="Choose a focused service or combine several into a coordinated plan built around your priorities." />
+    <x-page-banner title="Our Services" breadcrumb="Services" eyebrow="Services" description="Digital Agency KTM helps businesses grow online through creative marketing, smart technology and result-driven digital solutions." />
 
     <section class="service-showcase">
         <div class="service-showcase__dots service-showcase__dots--left" aria-hidden="true"></div>
         <div class="service-showcase__ring" aria-hidden="true"></div>
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             @if ($services->isNotEmpty())
-                <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+                <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                     @foreach ($services as $service)
                         <article class="service-card group" style="--service-delay: {{ $loop->index * 90 }}ms">
                             @if ($service->is_featured)

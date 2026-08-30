@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
 class SiteSetting extends Model
@@ -33,6 +34,10 @@ class SiteSetting extends Model
 
     public static function values(): Collection
     {
+        if (! Schema::hasTable((new static)->getTable())) {
+            return collect();
+        }
+
         return Cache::rememberForever('site-settings', fn (): Collection => static::query()->pluck('value', 'key'));
     }
 

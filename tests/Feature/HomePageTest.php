@@ -70,7 +70,7 @@ class HomePageTest extends TestCase
             ->assertOk()
             ->assertSee('A dynamic homepage banner')
             ->assertSee('Updated from Banner Management.')
-            ->assertSee('storage/settings/home-hero-default.png');
+            ->assertSee('storage/banners/library/slider-digital-growth-v2.png');
     }
 
     public function test_homepage_hero_serves_responsive_webp_with_intrinsic_dimensions(): void

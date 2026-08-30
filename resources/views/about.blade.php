@@ -1,20 +1,15 @@
-<x-layouts.app title="About" description="Learn how Digital Agency Ktm approaches digital strategy, design, development, marketing, and long-term support.">
-    <x-page-banner class="about-page-banner" title="Digital capability with a practical point of view." breadcrumb="About" eyebrow="About Digital Agency Ktm" :description="$aboutIntro" />
+<x-layouts.app title="About Digital Agency KTM" description="Digital Agency KTM is a results-driven digital marketing agency in Kathmandu, Nepal, offering website development, SEO, social media marketing, branding and online advertising.">
+    <x-page-banner class="about-page-banner" title="About Digital Agency KTM" breadcrumb="About" eyebrow="About Digital Agency KTM" :description="$aboutIntro" />
 
     <section class="about-intro"><div class="about-intro__container">
-        <div class="about-intro__visual">
-            <div class="about-intro__primary"><x-responsive-image path="banners/library/web-technology-agency.png" alt="A modern digital platform connected to secure cloud technology" sizes="(min-width: 1024px) 42vw, 100vw" class="about-intro__primary-image" /></div>
-            <div class="about-intro__secondary"><x-responsive-image path="banners/library/hosting-domain.png" alt="Secure cloud servers and global hosting infrastructure" sizes="(min-width: 1024px) 18vw, 45vw" class="about-intro__secondary-image" /></div>
+        <div class="about-intro__visual about-intro__visual--single">
+            <x-responsive-image path="banners/library/about-digital-team.png" alt="A creative digital agency team collaborating on website design and online marketing" sizes="(min-width: 1024px) 48vw, 100vw" class="about-intro__team-image" />
         </div>
         <div class="about-intro__content">
             <p class="about-kicker"><span></span> About us</p>
-            <h2>Powering useful and <em>reliable digital growth.</em></h2>
-            <p class="about-intro__lead">We bring strategy, design, development, hosting, and digital growth together in one practical partnership.</p>
-            <p class="about-intro__copy">Our work is shaped around real business needs—clear enough to understand, robust enough to rely on, and flexible enough to grow with you.</p>
-            <div class="about-intro__features">
-                <article><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM7 10h.01M10 10h7M7 14h.01M10 14h5M8 20h8M12 17v3"/></svg></span><div><h3>Reliable delivery</h3><p>Maintainable technology and careful execution from start to launch.</p></div></article>
-                <article><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span><div><h3>Clear thinking</h3><p>Focused decisions that turn complex challenges into useful next steps.</p></div></article>
-            </div>
+            <h2>Ideas that drive <em>measurable growth.</em></h2>
+            <p class="about-intro__lead">Digital Agency KTM helps businesses grow online through creative marketing, smart technology and result-driven digital solutions.</p>
+            <p class="about-intro__copy">Our team combines creativity, industry knowledge and data-driven strategies to deliver digital solutions that support measurable business growth. From building a professional website and improving Google rankings to managing social media and running targeted advertising campaigns, we provide everything your business needs to succeed online.</p>
         </div>
     </div></section>
 

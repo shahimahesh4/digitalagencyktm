@@ -1,8 +1,8 @@
 @php
     $contactEmail = $siteSettings->get('contact_email') ?: 'info@digitalagencyktm.com';
-    $contactPhone = $siteSettings->get('contact_phone') ?: '+1.2013775952';
-    $contactAddress = $siteSettings->get('contact_address') ?: '3702 Valley View Ln, Irving, Texas, 75062, US';
-    $siteName = $siteSettings->get('site_name') ?: 'Digital Agency Ktm';
+    $contactPhone = $siteSettings->get('contact_phone') ?: '+977 9800000000';
+    $contactAddress = $siteSettings->get('contact_address') ?: 'Kathmandu, Nepal';
+    $siteName = $siteSettings->get('site_name') ?: 'Digital Agency KTM';
 @endphp
 <footer class="site-footer">
 <div class="site-footer__glow" aria-hidden="true"></div>

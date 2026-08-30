@@ -15,7 +15,7 @@ class AboutController extends Controller
             ->pluck('value', 'key');
 
         return view('about', [
-            'aboutIntro' => $settings->get('about_intro', 'Digital Agency Ktm brings strategy, design, technology, and digital growth support into one practical partnership. We focus on work that is clear, maintainable, and useful to the people it serves.'),
+            'aboutIntro' => $settings->get('about_intro', 'Digital Agency KTM helps businesses grow online through creative marketing, smart technology and result-driven digital solutions.'),
             'mission' => $settings->get('mission', 'Help organizations build a stronger online presence through thoughtful, reliable, and understandable digital work.'),
             'vision' => $settings->get('vision', 'Make professional digital capability more accessible to growing organizations in Nepal and beyond.'),
             'teamMembers' => TeamMember::query()

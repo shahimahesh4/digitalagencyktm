@@ -15,21 +15,21 @@ class DemoCoreSeeder extends Seeder
         User::query()->updateOrCreate(['email' => 'admin@digitalagencyktm.test'], ['name' => 'Digital Agency Ktm Admin', 'password' => Hash::make('password'), 'email_verified_at' => now(), 'is_admin' => true]);
         User::query()->updateOrCreate(['email' => 'customer@colorsnepal.test'], ['name' => 'Demo Customer', 'password' => Hash::make('password'), 'email_verified_at' => now(), 'is_admin' => false]);
         $settings = [
-            ['key' => 'site_name', 'value' => 'Digital Agency Ktm', 'type' => 'text', 'group' => 'general'],
+            ['key' => 'site_name', 'value' => 'Digital Agency KTM', 'type' => 'text', 'group' => 'general'],
             ['key' => 'default_currency', 'value' => 'NPR', 'type' => 'text', 'group' => 'general'],
             ['key' => 'contact_email', 'value' => 'info@digitalagencyktm.com', 'type' => 'email', 'group' => 'contact'],
-            ['key' => 'contact_phone', 'value' => '+1.2013775952', 'type' => 'text', 'group' => 'contact'],
-            ['key' => 'contact_address', 'value' => '3702 Valley View Ln, Irving, Texas, 75062, US', 'type' => 'text', 'group' => 'contact'],
+            ['key' => 'contact_phone', 'value' => '+977 9800000000', 'type' => 'text', 'group' => 'contact'],
+            ['key' => 'contact_address', 'value' => 'Kathmandu, Nepal', 'type' => 'text', 'group' => 'contact'],
             ['key' => 'facebook_url', 'value' => 'https://www.facebook.com/colorsnepal', 'type' => 'url', 'group' => 'social'],
             ['key' => 'instagram_url', 'value' => 'https://www.instagram.com/colorsnepal', 'type' => 'url', 'group' => 'social'],
             ['key' => 'linkedin_url', 'value' => 'https://www.linkedin.com/company/colorsnepal', 'type' => 'url', 'group' => 'social'],
             ['key' => 'youtube_url', 'value' => 'https://www.youtube.com/@colorsnepal', 'type' => 'url', 'group' => 'social'],
             ['key' => 'logo', 'value' => null, 'type' => 'image', 'group' => 'branding'],
             ['key' => 'favicon', 'value' => null, 'type' => 'image', 'group' => 'branding'],
-            ['key' => 'default_meta_title', 'value' => 'Digital Agency Ktm', 'type' => 'text', 'group' => 'seo'],
-            ['key' => 'default_meta_description', 'value' => 'Digital Agency Ktm provides practical website, marketing, SEO, hosting, and digital growth services.', 'type' => 'textarea', 'group' => 'seo'],
+            ['key' => 'default_meta_title', 'value' => 'Digital Marketing Agency Nepal | Digital Agency KTM', 'type' => 'text', 'group' => 'seo'],
+            ['key' => 'default_meta_description', 'value' => 'Digital Agency KTM helps businesses grow online through creative marketing, smart technology and result-driven digital solutions.', 'type' => 'textarea', 'group' => 'seo'],
             ['key' => 'default_meta_keywords', 'value' => 'website design Nepal, Laravel development, digital marketing, SEO, web hosting', 'type' => 'text', 'group' => 'seo'],
-            ['key' => 'about_intro', 'value' => 'Digital Agency Ktm is an Irving, Texas digital agency helping organizations turn ideas into useful websites, campaigns, and long-term digital growth.', 'type' => 'textarea', 'group' => 'about'],
+            ['key' => 'about_intro', 'value' => 'Digital Agency KTM helps businesses grow online through creative marketing, smart technology and result-driven digital solutions.', 'type' => 'textarea', 'group' => 'about'],
             ['key' => 'mission', 'value' => 'Make dependable digital strategy, design, development, and support accessible to growing organizations.', 'type' => 'textarea', 'group' => 'about'],
             ['key' => 'vision', 'value' => 'A digital ecosystem where Nepali organizations can compete confidently with clear, maintainable technology.', 'type' => 'textarea', 'group' => 'about'],
         ];

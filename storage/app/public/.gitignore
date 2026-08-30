@@ -5,8 +5,14 @@ settings/*
 !settings/home-hero-default.png
 !settings/home-hero-default.webp
 !settings/home-hero-default-*.webp
+!settings/digital-agency-ktm-logo.png
+!settings/digital-agency-ktm-logo-transparent.png
 !banners/
 banners/*
 !banners/library/
 !banners/library/*.png
 !banners/library/*.webp
+!portfolio/
+portfolio/*
+!portfolio/*.png
+!portfolio/*.webp

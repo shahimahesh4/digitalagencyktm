@@ -1,17 +1,17 @@
 <style id="colors-nepal-admin-theme">
     :root {
-        --cn-pink: #e63980;
-        --cn-orange: #ff8a00;
-        --cn-yellow: #ffc107;
-        --cn-teal: #00b4a6;
-        --cn-blue: #0066cc;
-        --cn-ink: #0d1b2a;
+        --cn-pink: #0568ea;
+        --cn-orange: #08b5f7;
+        --cn-yellow: #d2e761;
+        --cn-teal: #08b5f7;
+        --cn-blue: #075bd1;
+        --cn-ink: #0f1137;
     }
 
     .fi-body {
         background:
-            radial-gradient(circle at 96% 2%, rgb(0 180 166 / .11), transparent 24rem),
-            radial-gradient(circle at 12% 94%, rgb(230 57 128 / .08), transparent 26rem),
+            radial-gradient(circle at 96% 2%, rgb(8 181 247 / .11), transparent 24rem),
+            radial-gradient(circle at 12% 94%, rgb(5 104 234 / .08), transparent 26rem),
             #f8fafc;
         color: var(--cn-ink);
     }
@@ -19,10 +19,24 @@
     .fi-sidebar {
         border-right: 0;
         background:
-            radial-gradient(circle at 0 15%, rgb(230 57 128 / .2), transparent 16rem),
-            radial-gradient(circle at 100% 85%, rgb(0 180 166 / .16), transparent 18rem),
+            radial-gradient(circle at 0 15%, rgb(5 104 234 / .22), transparent 16rem),
+            radial-gradient(circle at 100% 85%, rgb(8 181 247 / .16), transparent 18rem),
             var(--cn-ink);
         box-shadow: 10px 0 30px rgb(13 27 42 / .08);
+    }
+
+    /* Keep the admin navigation scrollable without showing the browser scrollbar. */
+    .fi-sidebar,
+    .fi-sidebar-nav {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .fi-sidebar::-webkit-scrollbar,
+    .fi-sidebar-nav::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
     }
 
     .fi-sidebar-header,
@@ -63,8 +77,8 @@
     }
 
     .fi-sidebar-item-active .fi-sidebar-item-button {
-        background: linear-gradient(110deg, rgb(230 57 128 / .95), rgb(255 138 0 / .92));
-        box-shadow: 0 10px 25px rgb(230 57 128 / .2);
+        background: linear-gradient(110deg, rgb(5 104 234 / .98), rgb(8 181 247 / .94));
+        box-shadow: 0 10px 25px rgb(5 104 234 / .24);
     }
 
     .fi-sidebar-item-button svg,
@@ -94,7 +108,7 @@
         border: 0;
         color: white;
         background: linear-gradient(110deg, var(--cn-pink), var(--cn-orange));
-        box-shadow: 0 9px 20px rgb(230 57 128 / .2);
+        box-shadow: 0 9px 20px rgb(5 104 234 / .22);
     }
 
     .fi-btn.fi-color-primary:not(.fi-outlined):hover,
@@ -105,7 +119,7 @@
 
     .fi-ta-header-cell,
     .fi-ta-header {
-        background: linear-gradient(90deg, rgb(0 102 204 / .07), rgb(0 180 166 / .07));
+        background: linear-gradient(90deg, rgb(5 104 234 / .07), rgb(8 181 247 / .07));
     }
 
     .fi-fo-field-wrp-label,

@@ -3,7 +3,6 @@
 
     <section class="py-16 sm:py-20">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            @if (session('success'))<div class="mb-6"><x-ui.alert title="Request received" variant="success">{{ session('success') }}</x-ui.alert></div>@endif
             <form method="POST" action="{{ route('quote.store') }}" class="grid gap-6 brand-panel rounded-feature border border-brand-100 bg-white p-6 shadow-card sm:grid-cols-2 sm:p-8">
                 @csrf
                 <div class="hidden" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>

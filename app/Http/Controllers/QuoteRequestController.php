@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreQuoteRequest;
 use App\Models\QuoteRequest;
+use App\Notifications\LeadAcknowledgement;
 use App\Notifications\LeadSubmitted;
 use App\Services\AdminNotifier;
 use Illuminate\Http\RedirectResponse;
@@ -47,11 +48,21 @@ class QuoteRequestController extends Controller
             'status' => 'new',
         ]);
 
-        Notification::route('mail', config('mail.to.address'))->notify(
-            LeadSubmitted::forQuote($quote)
-        );
         app(AdminNotifier::class)->send('New quote request', $quote->name.' submitted a project request.', url('/stnapanel/quote-requests/'.$quote->getKey().'/edit'));
 
-        return to_route('quote.create')->with('success', 'Thank you. Your project request has been received.');
+        try {
+            Notification::route('mail', config('mail.to.address'))->notify(
+                LeadSubmitted::forQuote($quote)
+            );
+            Notification::route('mail', $quote->email)->notify(
+                LeadAcknowledgement::forQuote($quote)
+            );
+        } catch (\Throwable $exception) {
+            report($exception);
+
+            return to_route('quote.create')->with('error', 'Your request was saved, but the confirmation email could not be delivered. Please contact us directly if your request is urgent.');
+        }
+
+        return to_route('quote.create')->with('success', 'Your quote request was sent successfully. A confirmation email has been sent to you.');
     }
 }

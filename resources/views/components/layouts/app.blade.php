@@ -13,6 +13,9 @@
     $pageTitle = $title ? $title.' | '.$siteName : $defaultTitle;
     $pageDescription = $description ?: ($siteSettings->get('default_meta_description') ?: 'Digital Agency Ktm provides practical website, marketing, SEO, hosting, and digital growth services.');
     $pageKeywords = $keywords ?: $siteSettings->get('default_meta_keywords');
+    $robotsContent = request()->routeIs('login', 'register', 'otp.*', 'dashboard*', 'profile.*')
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large';
     $canonicalUrl = $canonical ?: request()->url();
     $defaultSocialImage = $siteSettings->get('default_og_image');
     $socialImage = $image
@@ -52,7 +55,7 @@
 
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDescription }}">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="{{ $robotsContent }}">
     @if ($pageKeywords)<meta name="keywords" content="{{ $pageKeywords }}">@endif
     <link rel="canonical" href="{{ $canonicalUrl }}">
     @if ($favicon)
@@ -91,6 +94,16 @@
         <main id="main-content" class="flex-1">{{ $slot }}</main>
         <x-site-footer />
     </div>
+    @if (session('success') || session('error') || (isset($errors) && $errors->any()))
+        @php
+            $flashAlert = session('success')
+                ? ['icon' => 'success', 'title' => 'Sent successfully', 'message' => session('success')]
+                : (session('error')
+                    ? ['icon' => 'error', 'title' => 'Email delivery issue', 'message' => session('error')]
+                    : ['icon' => 'error', 'title' => 'Please check the form', 'message' => 'Some information is missing or invalid. Review the highlighted fields and try again.']);
+        @endphp
+        <script type="application/json" data-flash-alert>{!! json_encode($flashAlert, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
+    @endif
     @livewireScripts
 </body>
 </html>
