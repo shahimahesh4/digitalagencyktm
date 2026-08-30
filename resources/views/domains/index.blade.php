@@ -1,0 +1,34 @@
+<x-layouts.app title="Domain Registration" description="Compare active domain registration and renewal pricing available through Digital Agency Ktm.">
+    <x-page-banner title="Choose a domain you can build around." breadcrumb="Domains" eyebrow="Domain services" description="Review currently active extensions and transparent registration and renewal prices. Availability is confirmed before purchase." />
+
+    <section class="py-20 sm:py-24">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            @if ($domains->isNotEmpty())
+                <div class="overflow-hidden brand-panel rounded-feature border border-brand-100 bg-white shadow-card">
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[40rem] text-left">
+                            <caption class="sr-only">Available domain extensions and prices</caption>
+                            <thead class="bg-slate-50 text-sm text-slate-600">
+                                <tr><th scope="col" class="px-6 py-4 font-semibold">Extension</th><th scope="col" class="px-6 py-4 font-semibold">Registration</th><th scope="col" class="px-6 py-4 font-semibold">Renewal</th><th scope="col" class="px-6 py-4"><span class="sr-only">Action</span></th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                @foreach ($domains as $domain)
+                                    <tr class="hover:bg-brand-50/50">
+                                        <th scope="row" class="px-6 py-5 text-xl font-bold text-ink-950">{{ $domain->extension }}</th>
+                                        <td class="px-6 py-5 font-semibold text-slate-800">{{ $domain->currency }} {{ number_format($domain->registration_price / 100, 0) }}</td>
+                                        <td class="px-6 py-5 text-slate-600">{{ $domain->renewal_price !== null ? $domain->currency.' '.number_format($domain->renewal_price / 100, 0) : 'Ask us' }}</td>
+                                        <td class="px-6 py-5 text-right"><x-ui.button href="{{ route('quote.create') }}" variant="secondary" size="sm">Check availability</x-ui.button></td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="mt-5 text-sm leading-6 text-slate-500">Prices are indicative and may change with registry fees, taxes, or promotions. Domain availability is checked manually before confirmation.</p>
+            @else
+                <x-ui.alert title="Domain pricing is being prepared.">Contact us to check availability and pricing for the extension you need.</x-ui.alert>
+            @endif
+        </div>
+    </section>
+
+</x-layouts.app>

@@ -1,0 +1,40 @@
+<x-layouts.app
+    :title="$project->meta_title ?: $project->title"
+    :description="$project->meta_description ?: $project->summary"
+    :keywords="$project->meta_keywords"
+    :image="$project->og_image ? asset('storage/'.$project->og_image) : ($project->cover_image ? asset('storage/'.$project->cover_image) : null)"
+>
+    <x-page-banner :title="$project->title" :eyebrow="$project->category?->name ?: 'Portfolio'" :description="$project->summary" parent-label="Portfolio" :parent-url="route('portfolio.index')" />
+
+    <section class="py-20 sm:py-24">
+        <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:px-8">
+            <aside>
+                <div class="brand-panel rounded-card border border-brand-100 p-6">
+                    <h2 class="font-bold text-ink-950">Project details</h2>
+                    <dl class="mt-5 grid gap-5 text-sm">
+                        @if ($project->client_name)<div><dt class="text-slate-500">Client</dt><dd class="mt-1 font-semibold text-slate-900">{{ $project->client_name }}</dd></div>@endif
+                        @if ($project->category)<div><dt class="text-slate-500">Category</dt><dd class="mt-1 font-semibold text-slate-900">{{ $project->category->name }}</dd></div>@endif
+                        @if ($project->completed_at)<div><dt class="text-slate-500">Completed</dt><dd class="mt-1 font-semibold text-slate-900">{{ $project->completed_at->format('F Y') }}</dd></div>@endif
+                    </dl>
+                    @if ($project->technologies)
+                        <div class="mt-6 flex flex-wrap gap-2">@foreach ($project->technologies as $technology)<x-ui.badge variant="neutral">{{ $technology }}</x-ui.badge>@endforeach</div>
+                    @endif
+                    @if ($project->project_url)
+                        <div class="mt-6"><x-ui.button href="{{ $project->project_url }}" variant="secondary" target="_blank" rel="noopener noreferrer">Visit project <span class="sr-only">(opens in a new tab)</span></x-ui.button></div>
+                    @endif
+                </div>
+            </aside>
+
+            <article>
+                <p class="text-sm font-bold uppercase tracking-[0.16em] text-brand-700">Case study</p>
+                <h2 class="mt-3 text-3xl font-bold tracking-tight text-ink-950">Project overview</h2>
+                @if ($project->content)
+                    <div class="mt-7 space-y-5 text-base leading-8 text-slate-700 [&_a]:font-semibold [&_a]:text-brand-700 [&_h2]:pt-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink-950 [&_h3]:pt-3 [&_h3]:text-xl [&_h3]:font-bold [&_li]:ml-5 [&_li]:list-disc">{!! $project->content !!}</div>
+                @else
+                    <p class="mt-7 text-lg leading-8 text-slate-600">{{ $project->summary }}</p>
+                @endif
+            </article>
+        </div>
+    </section>
+
+</x-layouts.app>
